@@ -128,7 +128,7 @@ params:
     enable: true
     intro: "Welcome to"
     title: "DotnetFriday"
-    subtitle: "Join us the 18th of September"
+    subtitle: "Join us the 27th of November"
     content: "We host quarterly meetups for .NET developers and Microsoft Azure enthousiasts. Join us in-person in Nieuwegein, The Netherlands. We do not host online sessions and we do not post sessions online after the event."
     image: /images/logo.jpg
     bottomImage:
@@ -137,7 +137,7 @@ params:
     button:
       enable: true
       name: "Register Now"
-      url: "https://www.eventbrite.nl/e/registratie-dotnetfriday-meetup-18-september-2026-1999081799476"
+      url: "https://www.eventbrite.nl/e/registratie-dotnetfriday-meetup-27-november-2026-2003121143262?aff=eduard"
       download: true
       newPage: true
     socialLinks:
@@ -242,54 +242,59 @@ params:
     index: false
     items:
       - speaker:
-          name: "Martijn van Arkel"
-          jobTitle: .NET developer
-          url: "https://sessionize.com/martijn-van-arkel"
+          name: "Danny Kruge"
+          jobTitle: Data Platform MVP | Mission Critical Engineer from Schuberg Philis
+          url: "https://sessionize.com/danny-kruge"
           biography: |-
-            Developer working with .NET and Azure.
+            Danny Kruge is a Microsoft Data Platform MVP, Mission Critical Engineer at Schuberg Philis, and founder of Azure Heroes. With 16+ years of experience, he is a technology leader and hands-on engineer specialising in designing, building, and operating data and cloud platforms at scale.
+
+            His expertise spans SQL Server, Azure Data Factory, Microsoft Fabric, cloud architecture, platform engineering, and
+            mission-critical environments, including OLTP and OLAP databases exceeding 3 TB. Throughout his career Danny has
+            grown from database administration into broader technical leadership, taking ownership of complex platforms and
+            engineering initiatives across SQL Server, Azure, and AWS.
+
+            Danny focuses on defining technical direction, simplifying complexity, and turning challenging problems into reliable,
+            scalable solutions. He takes a pragmatic approach and stays focused on measurable outcomes, whether working on large
+            database platforms, cloud architecture, automation strategy, or organisational transformation.
+
+            Originally from Leicester, England and now based in the Netherlands, Danny founded Azure Heroes to bring the Microsoft
+            Azure community together. He regularly contributes through speaking, articles, interviews, and events.
         schedule: "17:00 - 18:00"
         session:
-          title: "Thrive in chaos"
+          title: "How Not to Build a Data Platform: Lessons from Failure to Success"
           abstract: |-
-            Failure isn’t a matter of if, it’s a matter of when. You spend countless hours designing, planning, and building robust and resilient systems. Even with all that effort, it is impossible to prevent all failures.
+            Building a data platform is not just about technology. It's about adoption.
 
-            When the inevitable happens at 3:00 AM, do you know how your self-healing architecture works as designed in production?
+            In this session I'll share the hard-learned lessons from a data platform initiative that failed because we never engaged the business end-users it was built for. The architecture was sound and the pipelines ran, but nobody came.
 
-            This is where Chaos Engineering comes in. With Chaos Engineering, inject real failures into production systems to validate that they behave as designed. Does this mean we just start turning off random things?
+            You'll learn why selling the platform's value to stakeholders is as critical as the engineering. You'll also see how aligning with real business needs turned that failure into a success.
 
-            No, instead we take a scientific approach, where we create an experiment to test whether the system behaves as designed. When you start with Chaos Engineering, you are no longer just designing resilient systems and hoping that everything works when the inevitable failure happens.
-
-            Now when there is a failure at 3:00 AM, you are prepared and know how your production systems will behave.
-
-            With Chaos Engineering:
-            - Proactively inject failures to ensure uptime during actual failures;
-            - Know how your systems behave during failures;
-            - Don't hope your failover strategy works; know it works in production.
-
-
+            You'll leave with practical strategies for making your data platform a cornerstone of business decision-making instead of a forgotten project. These are the foundations that make later work, such as AI on top of your data, actually pay off.
 
       - speaker:
-          name: "Eduard Keilholz"
-          jobTitle: Team Lead & Solution Architect at 4DotNet
-          url: "https://4dotnet.nl"
+          name: "Roelant Dieben"
+          jobTitle: Cloud architect @ Sopra Steria
+          url: "https://sessionize.com/roelant-dieben"
           biography: |-
-            I'm developing software for over two decades. I'm working as a cloud solution architect and a team lead at 4DotNet in The Netherlands.
-
-            In my current position I love to help customers with their journey to the cloud. I like to create highly performant software and to help team members to a higher level of software development.
-
-            My focus is on the Microsoft development stack, mainly C# and the Microsoft Azure Cloud. I also have strong affinity with Angular.
+            With over 20 years of experience developing software on the Microsoft stack, Roelant Dieben has a lot to share about stuff that has been obsolete for years. At Sopra Steria he is helping companies with their Azure cloud and AI challenges, he is a Microsoft Azure & AI MVP, and has a passion for machine learning & AI and application lifecycle management.
         schedule: "19:00 - 20:00"
         session:
-          title: "When Success Hits The Fan - Going global with Azure"
+          title: "Building Production AI Agents with Microsoft Agent Framework and .NET"
           abstract: |-
-            Your app just went viral. Congrats. Now Sydney is complaining about lag, your database is sweating, and you have no idea what a "twin region" is. Let's fix that, together.
+            AI agents are now everywhere, but how do we move beyond demos and actually build, debug, deploy, and operate them as real software?
 
-            This talk tells the story of an app that did everything right and got popular, and then had to grow up fast. We start where every success story quietly falls apart: one region, one database. First we pull back the curtain on how Azure's global footprint actually works, regions, availability zones, and why the old "paired region" thing isn't the safety net it used to be. Then we spread the app itself across the world and let Azure Front Door send every user to the closest happy instance, instead of making Sydney talk to a server in Amsterdam.
+            In this session, we explore Microsoft Agent Framework (MAF), the next generation agent framework for .NET developers. Starting from familiar C# code, we will build an intelligent agent that can reason, use tools, maintain state, and collaborate as part of a larger agentic system.
 
-            And then, the fun part. The data. Because two people on opposite sides of the planet are about to hit save at the exact same second, and something has to give. We'll walk through the real options, one database per region, replicas that follow your users, and Cosmos DB's "everyone can write, we'll sort it out" approach, no sugarcoating, trade-offs included.
+            But building the agent is only half the story. We will take our agent from local development to production using Microsoft Foundry Agent Service, showing how hosted agents provide a managed runtime with deployment, scaling, observability, and enterprise-ready operations.
 
-            By the end you'll know exactly what to do the next time success hits the fan, instead of finding out live, in production, at 2am.
+            Along the way we will look at:
+            - Creating agents with Microsoft Agent Framework in .NET
+            - Adding tools and real-world capabilities
+            - Designing workflows and multi-agent patterns
+            - Connecting with Microsoft Foundry
+            - Deploying and running agents as hosted agents
 
+            If you are a .NET developer wondering where you fit in the new world of AI agents, this session shows that the answer is simple: right at the center of it.
   #   - speaker:
   #       name: Sander Molenkamp
   #       title: Principal Cloud Architect @ Info Support & Microsoft Azure MVP
