@@ -1,38 +1,45 @@
 # DotnetFriday
 
-Static website for the DotnetFriday meetup (https://dotnetfriday.nl/), built with Hugo. Repository `4DotNet/DotnetFriday`, default branch `main`. A push to `main` deploys the site to production.
+Static website for the DotnetFriday meetup (https://dotnetfriday.nl/), built with Hugo. The site lives in `dotnet-friday/`.
 
-## Layout
+## Architecture
 
-- `dotnet-friday/config.yaml` - site settings, menus and all home-page data under `params` (hero, about, program, sessions, teammembers, speaking, footer).
-- `dotnet-friday/themes/hugo-profile/` - vendored, customised hugo-profile theme; home-page section partials in `layouts/partials/sections/`.
-- `dotnet-friday/content/` - Markdown pages (for example `coc.md`); `dotnet-friday/archetypes/default.md` for new pages.
-- `dotnet-friday/public/` - build output, ignored by git.
+- `dotnet-friday/config.yaml`: site settings, menus and all home-page data under `params`.
+- `dotnet-friday/themes/hugo-profile/`: vendored, customised hugo-profile theme; home-page sections are partials in `layouts/partials/sections/`.
+- `dotnet-friday/content/`: Markdown pages and the previous-editions blog.
+- `.claude/skills/update-agenda/`: imports an edition from Sessionize into `config.yaml`.
 
-Event data belongs in `config.yaml`, never in templates. Details: `.claude/skills/architecture-patterns/SKILL.md`.
+Templates hold no event data; data lives in `config.yaml`. Details: the `architecture-patterns` skill.
 
-## Tools and libraries
+## Libraries and tools
 
-- Hugo (the theme declares `min_version = "0.68.0"`), hugo-profile theme with Bootstrap (`useBootstrapCDN: false`, assets served locally) and Font Awesome 5.15.4.
-- Goldmark with `unsafe: true`, so raw HTML in Markdown is rendered.
+In use:
+
+- Hugo (the theme declares `min_version = "0.68.0"` in `dotnet-friday/themes/hugo-profile/theme.toml`) with Goldmark markup.
+- hugo-profile theme (MIT), vendored in the repository, not a submodule.
+- Bootstrap 5, served locally from `dotnet-friday/themes/hugo-profile/static/bootstrap-5/` (`useBootstrapCDN: false`). Templates use Bootstrap grid and utility classes.
 - PowerShell 7 (`pwsh`) for `.claude/skills/update-agenda/get-edition.ps1`, which reads the Sessionize API.
-- No package manager, no test framework.
+- OpenSpec for change proposals (`openspec/`, `openspec-*` skills).
 
-## Commands
+Not wanted without a maintainer's decision:
 
-Run from `dotnet-friday/`:
+- Extra third-party scripts, trackers or CDN resources in the templates beyond those already in `layouts/partials/head.html`.
+- Switching Bootstrap to the CDN, upgrading or replacing the theme wholesale, or turning it into a submodule.
+- A Node or npm build pipeline, CSS frameworks other than Bootstrap, or other site generators.
 
-- `hugo --quiet` - build and validate the site.
-- `hugo server` - local preview.
+## Build and verify
+
+From `dotnet-friday/`: `hugo --quiet` (must pass) and `hugo server` for a visual check. Output in `dotnet-friday/public/` is never committed. See the `testing` skill.
 
 ## Skills
 
-- `update-agenda` - update the sessions, hero date and registration link for an edition.
-- `testing` - how to verify a change.
-- `code-style` - conventions for YAML, templates, content and PowerShell.
-- `architecture-patterns` - structure and patterns of the site.
-- `git-workflow` and `issue-sync` - branching, pull requests and issue tracking.
+- `testing`: how changes are verified (no automated test suite).
+- `code-style`: conventions for YAML, templates, content and PowerShell.
+- `architecture-patterns`: layout, patterns and dependency direction.
+- `update-agenda`: refresh sessions and the hero from Sessionize.
+- `git-workflow` and `issue-sync`: branches, commits, pull requests and GitHub issues.
+- `openspec-*`: propose, explore, apply, sync, update and archive OpenSpec changes.
 
 ## Critic agents
 
-Ask for a review from `security-critic` and `code-style-critic` (in `.claude/agents/`) before handing over a change. Both are read-only.
+Read-only reviewers in `.claude/agents/`: `security-critic` and `code-style-critic`. Run them after changing config, templates, content or scripts.
